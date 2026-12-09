@@ -515,30 +515,6 @@ html[data-theme="light"] .icon-sun{ opacity: 1; transform: rotate(0deg); }
 }
 @keyframes scroll-left{ from{ transform: translateX(0); } to{ transform: translateX(-50%); } }
 
-/* ---------- 7b. Build-standards ticker ---------- */
-.stack-section{ padding: 56px 0 64px; }
-.stack-heading{
-  text-align: center;
-  font-family: var(--font-display);
-  font-size: clamp(1.25rem, 2.4vw, 1.6rem);
-  font-weight: 600;
-  margin: 0 0 32px;
-}
-.stack-marquee .marquee-track{ animation-duration: 26s; gap: 16px; }
-.stack-marquee .marquee-track span{
-  display: inline-flex;
-  align-items: center;
-  font-family: var(--font-mono);
-  font-weight: 500;
-  font-size: 0.86rem;
-  color: var(--text-muted);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  padding: 9px 18px;
-  background: var(--surface);
-  letter-spacing: 0.01em;
-}
-
 .statement-band{
   padding: 70px 0;
   border-bottom: 1px solid var(--border);
@@ -553,29 +529,6 @@ html[data-theme="light"] .icon-sun{ opacity: 1; transform: rotate(0deg); }
   line-height: 1.4;
   color: var(--text);
 }
-
-/* ---------- 7c. Engineering framework ---------- */
-.framework-grid{ margin-top: 8px; }
-.framework-card{
-  position: relative;
-  padding: 34px 30px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border);
-  background: color-mix(in srgb, var(--surface) 65%, transparent);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  transition: transform .3s var(--ease), border-color .3s var(--ease), box-shadow .3s var(--ease);
-}
-.framework-card:hover{ transform: translateY(-4px); border-color: var(--primary-2); box-shadow: var(--shadow); }
-.framework-metric{
-  display: block;
-  font-family: var(--font-display);
-  font-size: 2rem;
-  font-weight: 700;
-  margin-bottom: 14px;
-}
-.framework-card h3{ font-size: 1.1rem; margin: 0 0 10px; }
-.framework-card p{ font-size: 0.94rem; margin: 0; }
 
 /* ---------- 8. Cards: services / portfolio / process / pricing / testimonials ---------- */
 .card{
@@ -822,13 +775,17 @@ html[data-theme="light"] .icon-sun{ opacity: 1; transform: rotate(0deg); }
 }
 .founder-copy p{ max-width: 560px; }
 .founder-principles{ margin-top: 1.6em; }
-.founder-mark{
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0.5;
+.founder-photo{ display: flex; justify-content: center; }
+.founder-photo img{
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
 }
-html[data-theme="light"] .founder-mark{ opacity: 0.35; }
 
 /* ---------- 8c. Core services ---------- */
 .core-services-grid{ grid-template-columns: repeat(2, 1fr); }
@@ -909,50 +866,41 @@ html[data-theme="light"] .founder-mark{ opacity: 0.35; }
 .leadflow-figure figcaption{ margin-top: 12px; font-size: 0.82rem; color: var(--text-muted); text-align: center; }
 
 /* Recreation of the LeadFlow screen. Stays dark in both themes, like a product screenshot. */
-.lf-mock{
-  --lf-bg: #0B0F16;
-  --lf-surface: #131925;
-  --lf-border: rgba(255,255,255,0.1);
-  --lf-text: #F4F6F9;
-  --lf-muted: #A9B4C6;
-  --lf-blue: #6DD3FF;
-  --lf-amber: #FFB454;
-  overflow: hidden;
-  border: 1px solid var(--lf-border);
+.how-steps{ margin-top: 20px; }
+.how-steps li{ align-items: flex-start; }
+.demo-video-placeholder{
+  aspect-ratio: 16 / 9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: 1px dashed color-mix(in srgb, var(--primary-2) 50%, var(--border));
   border-radius: var(--radius-md);
-  background: var(--lf-bg);
-  box-shadow: var(--shadow);
-  color: var(--lf-text);
-  font-size: 0.84rem;
-  line-height: 1.5;
+  background: linear-gradient(120deg, color-mix(in srgb, var(--primary) 12%, var(--surface)), var(--surface));
+  color: var(--primary-2);
 }
-.lf-mock p{ margin: 0; color: var(--lf-muted); }
-.lf-banner{ padding: 9px 16px; background: #17335C; color: #DCE7F7; font-size: 0.72rem; text-align: center; text-wrap: balance; }
-.lf-body{ padding: 20px; display: flex; flex-direction: column; gap: 12px; }
-.lf-head{ display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 16px; }
-.lf-mock .lf-brand{ color: var(--lf-text); font-family: var(--font-display); font-weight: 600; }
-.lf-brand span{ color: var(--lf-blue); }
-.lf-mock .lf-client{ color: var(--lf-blue); font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.05em; text-transform: uppercase; }
-.lf-mock .lf-name{ color: var(--lf-text); font-family: var(--font-display); font-size: 1.15rem; font-weight: 600; margin-top: 4px; }
-.lf-chips{ display: flex; flex-wrap: wrap; gap: 6px; }
-.lf-chip{ padding: 3px 10px; border: 1px solid var(--lf-border); border-radius: 999px; color: var(--lf-blue); font-size: 0.72rem; font-weight: 600; }
-.lf-chip--amber{ color: var(--lf-amber); border-color: rgba(255,180,84,0.45); }
-.lf-chip--plain{ color: var(--lf-text); }
-.lf-alert, .lf-panel{ padding: 12px 14px; border-radius: var(--radius-sm); }
-.lf-alert{ background: rgba(255,180,84,0.1); border: 1px solid rgba(255,180,84,0.4); }
-.lf-panel{ background: var(--lf-surface); border: 1px solid var(--lf-border); }
-.lf-draft{ border: 1px dashed var(--lf-amber); border-radius: var(--radius-sm); overflow: hidden; }
-.lf-mock .lf-draft-label{ padding: 7px 14px; background: rgba(255,180,84,0.14); color: var(--lf-amber); font-family: var(--font-mono); font-size: 0.68rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; }
-.lf-draft > p:not(.lf-draft-label){ padding: 12px 14px 0; color: var(--lf-text); }
-.lf-actions{ display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; padding: 12px 14px; }
-.lf-action{ padding: 4px 12px; border: 1px solid var(--lf-border); border-radius: 999px; font-size: 0.72rem; font-weight: 600; }
-.lf-action--danger{ color: #FF9D9D; }
-.lf-action--primary{ background: #2F6FED; border-color: #2F6FED; color: #fff; }
-.lf-task{ display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: var(--radius-sm); background: var(--lf-surface); }
-.lf-task i{ flex: none; width: 15px; height: 15px; border: 1px solid var(--lf-muted); border-radius: 3px; }
-.lf-mock .lf-task p{ color: var(--lf-text); font-size: 0.78rem; }
+.demo-video-placeholder p{ margin: 0; color: var(--text-muted); font-size: 0.94rem; }
+.leadflow-figure figcaption a{ color: var(--primary-2); font-weight: 600; }
 
-.ai-next-grid{ grid-template-columns: repeat(2, 1fr); }
+.founding-offer{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 16px;
+  max-width: 760px;
+  margin: 0 auto 48px;
+  padding: 18px 24px;
+  border: 1px solid color-mix(in srgb, var(--primary-2) 35%, var(--border));
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  text-align: center;
+}
+.founding-offer p{ margin: 0; color: var(--text); }
+.pricing-grid{ max-width: 900px; margin: 0 auto; }
+
+.ai-next-grid{ grid-template-columns: 1fr; max-width: 720px; margin: 0 auto; }
 .ai-next-grid .card{ display: flex; flex-direction: column; }
 .ai-next-grid h3{ font-size: 1.15rem; margin-top: 16px; }
 .ai-next-grid p{ font-size: 0.95rem; margin: 0; }
@@ -1238,6 +1186,17 @@ html[data-theme="light"] .cta-section{ --primary-2: #6DD3FF; background-image: l
 }
 .guarantee-text{ color: #E7EDF7; font-size: 0.98rem; line-height: 1.65; margin: 0; }
 .guarantee-text strong{ color: #fff; }
+/* Websites section version: follows the page theme instead of the dark CTA band */
+.section .guarantee-card{
+  max-width: 760px;
+  margin-top: 48px;
+  background: var(--surface);
+  border-color: color-mix(in srgb, var(--primary-2) 35%, var(--border));
+  box-shadow: none;
+}
+.section .guarantee-text{ color: var(--text-muted); }
+.section .guarantee-text strong{ color: var(--text); }
+.cta-quick-or a{ color: #fff; text-decoration: underline; text-underline-offset: 3px; }
 
 .cta-form{ margin-top: 36px; scroll-margin-top: 100px; }
 .form-row{ display: flex; gap: 12px; margin-bottom: 12px; }
@@ -1402,8 +1361,8 @@ a.contact-method:hover{ color: #fff; }
   .founder-layout{ grid-template-columns: 1fr; text-align: center; }
   .founder-copy p{ margin-left: auto; margin-right: auto; }
   .founder-principles{ text-align: left; max-width: 340px; margin-left: auto; margin-right: auto; }
-  .founder-mark{ order: -1; }
-  .founder-mark svg{ width: 140px; height: 140px; }
+  .founder-photo{ order: -1; }
+  .founder-photo img{ max-width: 220px; }
   .case-study{ grid-template-columns: 1fr; }
   .case-study-media, .case-study-media img, .site-mockup{ min-height: 220px; }
   .ai-capabilities{ grid-template-columns: repeat(2, 1fr); }
@@ -1423,7 +1382,6 @@ a.contact-method:hover{ color: #fff; }
   .ai-capabilities{ grid-template-columns: 1fr; }
   .ai-capabilities .card:last-child{ grid-column: auto; }
   .ai-approval{ padding: 26px 22px; }
-  .lf-body{ padding: 16px; }
   .ai-cta-actions .btn{ width: 100%; }
   .process-step{ grid-template-columns: 60px 1fr; }
   .case-study-body{ padding: 24px; gap: 18px; }
@@ -1432,7 +1390,6 @@ a.contact-method:hover{ color: #fff; }
   .form-row{ flex-direction: column; }
   .footer-bottom{ flex-direction: column; gap: 8px; text-align: center; }
   .guarantee-card{ padding: 22px 22px; }
-  .framework-card{ padding: 26px 24px; }
 
   .whatsapp-float, .back-to-top{ width: 46px; height: 46px; bottom: 18px; }
   .whatsapp-float{ left: 18px; }

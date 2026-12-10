@@ -21,7 +21,7 @@
           { who: 'biz', text: 'Sure. Fade and beard is R200 and takes about an hour. Thabo has 11:30 open on Saturday. Want it?', t: '21:43' }
         ], choices: [{ label: 'Yes please', go: 'booked' }, { label: 'Where are you?', go: 'where' }] },
         where: { msgs: [
-          { who: 'biz', text: 'We are in Braamfontein, Johannesburg, with parking at the back. Open Tue to Sat 08:00 to 18:00, Sun 09:00 to 14:00.\n\nShall I book Saturday 11:30 with Thabo?', t: '21:43' }
+          { who: 'biz', text: 'We are on Florida Road, Durban, with parking at the back. Open Tue to Sat 08:00 to 18:00, Sun 09:00 to 14:00.\n\nShall I book Saturday 11:30 with Thabo?', t: '21:43' }
         ], choices: [{ label: 'Yes, book it', go: 'booked' }] },
         booked: { msgs: [
           { who: 'biz', text: '✅ Booked: Saturday 11:30 with Thabo.\nWhat name should I put it under?', t: '21:43' },
@@ -94,7 +94,7 @@
         ], choices: [{ label: '📷 Send photo', go: 'photo' }] },
         photo: { msgs: [
           { who: 'img', text: 'Photo of the problem' },
-          { who: 'me', text: '14 Example Road, Ferndale', t: '14:09' },
+          { who: 'me', text: '14 Example Road, Kloof', t: '14:09' },
           { who: 'biz', text: 'Thanks! A plumber will call you back within 30 minutes. Emergency call-outs start from R650, and we confirm the price before starting.', t: '14:09' },
           { who: 'note', text: 'Automation: the owner gets an alert with the photo, address and urgency, marked "Emergency: call first".' }
         ], choices: [{ label: 'Thank you!', go: 'end' }] },
@@ -152,7 +152,7 @@
         ], choices: [{ label: 'About 20', go: 'cat2' }, { label: 'About 50', go: 'cat2' }] },
         cat2: { msgs: [
           { who: 'biz', text: 'Great. What date, and is it delivery or collection?', t: '07:22' },
-          { who: 'me', text: 'Friday 12th, delivery to our office in Rosebank', t: '07:23' },
+          { who: 'me', text: 'Friday 12th, delivery to our office in Umhlanga', t: '07:23' },
           { who: 'biz', text: 'Thanks! Our catering manager will send a quote with menu options today.', t: '07:23' },
           { who: 'note', text: 'Automation: the owner gets the enquiry with headcount, date and address in one message.' }
         ], choices: [] }

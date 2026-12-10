@@ -1,0 +1,37 @@
+/* BluePeak WhatsApp chat simulator (used on the main site and the demos) */
+.chat-sim{ --cs-ease: cubic-bezier(.22,1,.36,1); }
+.chat-sim .visually-hidden{ position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.chat-sim{ --cs-bg: #0B141A; --cs-head: #1F2C34; --cs-in: #1F2C34; --cs-out: #005C4B; --cs-text: #E9EDEF; --cs-muted: #AEBAC1; width: 100%; max-width: 380px; border-radius: 30px; border: 8px solid #1b1f27; background: #1b1f27; box-shadow: 0 24px 60px rgba(0,0,0,0.35); overflow: hidden; font-family: 'Inter', system-ui, sans-serif; color: #E9EDEF; text-align: left; }
+.cs-head{ display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: var(--cs-head); color: var(--cs-text); border-radius: 22px 22px 0 0; }
+.cs-avatar{ width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 0.85rem; color: #fff; background: color-mix(in srgb, var(--cs-accent, #2F6FED) 62%, #000); flex-shrink: 0; }
+.cs-title{ display: flex; flex-direction: column; min-width: 0; }
+.cs-title strong{ font-size: 0.95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cs-title span{ font-size: 0.75rem; color: var(--cs-muted); }
+.cs-restart{ margin-left: auto; background: transparent; border: 1px solid rgba(255,255,255,0.35); color: var(--cs-text); border-radius: 999px; font-size: 0.76rem; padding: 6px 12px; min-height: 32px; }
+.cs-restart:hover{ border-color: #fff; }
+.cs-log{ height: 400px; overflow-y: auto; padding: 14px 12px; display: flex; flex-direction: column; gap: 6px; background-color: var(--cs-bg); background-image: radial-gradient(rgba(255,255,255,0.035) 1px, transparent 1px); background-size: 18px 18px; }
+.cs-day{ align-self: center; font-size: 0.72rem; color: var(--cs-muted); background: #182229; padding: 4px 10px; border-radius: 8px; margin: 4px 0; }
+.cs-msg{ max-width: 82%; padding: 7px 10px 6px; border-radius: 10px; font-size: 0.9rem; line-height: 1.42; color: var(--cs-text); position: relative; white-space: pre-line; animation: cs-in .25s var(--cs-ease); }
+.cs-msg time{ display: block; text-align: right; font-size: 0.68rem; color: var(--cs-muted); margin-top: 2px; }
+.cs-msg--in{ align-self: flex-start; background: var(--cs-in); border-top-left-radius: 2px; }
+.cs-msg--out{ align-self: flex-end; background: var(--cs-out); border-top-right-radius: 2px; }
+.cs-msg--note{ align-self: center; max-width: 92%; background: #2a2f1e; color: #F3E9B5; font-size: 0.8rem; text-align: center; border-radius: 8px; }
+.cs-msg--note time{ display: none; }
+.cs-msg--img{ padding: 4px; }
+.cs-msg--img .cs-photo{ width: 180px; height: 120px; border-radius: 8px; display: grid; place-items: center; background: linear-gradient(135deg, #37474F, #263238); color: var(--cs-muted); font-size: 0.75rem; }
+.cs-typing{ align-self: flex-start; background: var(--cs-in); border-radius: 10px; padding: 10px 12px; display: inline-flex; gap: 4px; }
+.cs-typing i{ width: 6px; height: 6px; border-radius: 50%; background: var(--cs-muted); animation: cs-dot 1s infinite; }
+.cs-typing i:nth-child(2){ animation-delay: .15s; }
+.cs-typing i:nth-child(3){ animation-delay: .3s; }
+.cs-replies{ display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 12px 14px; background: var(--cs-head); min-height: 62px; border-radius: 0 0 22px 22px; }
+.cs-replies:empty::before{ content: attr(data-empty); font-size: 0.78rem; color: var(--cs-muted); align-self: center; }
+.cs-reply{ background: #2A3942; color: #E9EDEF; border: 1px solid #3B4A54; border-radius: 999px; padding: 8px 14px; font-size: 0.86rem; min-height: 40px; text-align: left; }
+.cs-reply:hover{ background: #33444f; border-color: #25D366; }
+.cs-reply:focus-visible{ outline: 3px solid #25D366; outline-offset: 2px; }
+@keyframes cs-in{ from{ opacity: 0; transform: translateY(6px); } to{ opacity: 1; transform: none; } }
+@keyframes cs-dot{ 0%, 60%, 100%{ opacity: .3; } 30%{ opacity: 1; } }
+
+
+.cs-log:focus-visible{ outline: 3px solid #25D366; outline-offset: -3px; }
+@media (prefers-reduced-motion: reduce){ .cs-msg{ animation: none; } .cs-typing i{ animation: none; } }
+@media (max-width: 760px){ .cs-log{ height: 360px; } }

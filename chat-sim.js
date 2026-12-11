@@ -85,20 +85,26 @@
         ], choices: [{ label: 'My geyser burst 😬', go: 'geyser' }, { label: 'Blocked drain', go: 'drain' }, { label: 'I need a quote', go: 'quote' }] },
         geyser: { msgs: [
           { who: 'biz', text: 'That is an emergency, we will prioritise you. First, turn off the water at the main stopcock and switch off the geyser at the DB board.\n\nCan you send a photo of the geyser and your address?', t: '14:08' }
-        ], choices: [{ label: '📷 Send photo', go: 'photo' }] },
+        ], choices: [{ label: '📷 Send photo', go: 'photoUrgent', silent: true }] },
         drain: { msgs: [
           { who: 'biz', text: 'Got it. Is it the kitchen sink, bathroom or an outside drain? A photo helps us bring the right equipment.', t: '14:08' }
-        ], choices: [{ label: '📷 Send photo', go: 'photo' }] },
+        ], choices: [{ label: '📷 Send photo', go: 'photo', silent: true }] },
         quote: { msgs: [
           { who: 'biz', text: 'Happy to help. What is the job, and can you send a photo? We give a written quote before any work starts.', t: '14:08' }
-        ], choices: [{ label: '📷 Send photo', go: 'photo' }] },
-        photo: { msgs: [
-          { who: 'img', text: 'Photo of the problem' },
+        ], choices: [{ label: '📷 Send photo', go: 'photo', silent: true }] },
+        photoUrgent: { msgs: [
+          { who: 'img', text: 'Photo of the burst geyser' },
           { who: 'me', text: '14 Example Road, Kloof', t: '14:09' },
           { who: 'biz', text: 'Thanks! A plumber will call you back within 30 minutes. Emergency call-outs start from R650, and we confirm the price before starting.', t: '14:09' },
           { who: 'note', text: 'Automation: the owner gets an alert with the photo, address and urgency, marked "Emergency: call first".' }
         ], choices: [{ label: 'Thank you!', go: 'end' }] },
-        end: { msgs: [{ who: 'biz', text: 'Pleasure. Hang tight, we will call shortly. 🔧', t: '14:10' }], choices: [] }
+        photo: { msgs: [
+          { who: 'img', text: 'Photo of the problem' },
+          { who: 'me', text: '14 Example Road, Kloof', t: '14:09' },
+          { who: 'biz', text: 'Thanks! We will send you a written quote today, and you can choose a time that suits you.', t: '14:09' },
+          { who: 'note', text: 'Automation: the owner gets the photo, address and job type in one message, ready to quote.' }
+        ], choices: [{ label: 'Thank you!', go: 'end' }] },
+        end: { msgs: [{ who: 'biz', text: 'Pleasure! Speak soon. 🔧', t: '14:10' }], choices: [] }
       }
     },
 
@@ -175,8 +181,8 @@
           { who: 'note', text: 'Automation: clinical questions are never answered by the bot. They go to the practice team.' }
         ], choices: [{ label: 'Book 08:30 for now', go: 'aid' }] },
         aid: { msgs: [
-          { who: 'biz', text: 'Lovely. Please send your full name and medical aid name (or "cash").', t: '21:32' },
-          { who: 'me', text: 'Ayesha Khan, cash', t: '21:32' },
+          { who: 'biz', text: 'Lovely. Please send your full name, and let us know if you are on medical aid or paying cash.', t: '21:32' },
+          { who: 'me', text: 'Ayesha Khan, I am on medical aid', t: '21:32' },
           { who: 'biz', text: '✅ Booked for tomorrow. Please arrive 10 minutes early. Reply CHANGE to move your appointment.', t: '21:32' },
           { who: 'note', text: 'Automation: appointment added to the practice diary.' },
           { who: 'day', text: 'Tomorrow, 07:30' },
@@ -287,7 +293,7 @@
         b.addEventListener('click', function () {
           var hadFocus = replies.contains(document.activeElement);
           replies.innerHTML = '';
-          addMsg({ who: 'me', text: c.label, t: '' });
+          if (!c.silent) addMsg({ who: 'me', text: c.label, t: '' });
           play(c.go);
           if (hadFocus) log.focus({ preventScroll: true });
         });

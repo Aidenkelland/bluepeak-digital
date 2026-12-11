@@ -113,7 +113,9 @@ img{ max-width: 100%; display: block; }
 @media (max-width: 560px){
   .bp-long{ display: none; }
   .bp-bar .wrap{ flex-wrap: nowrap; justify-content: space-between; text-align: left; }
-  .bp-bar a{ padding: 6px 11px; }
+  .bp-bar a{ padding: 6px 11px; white-space: nowrap; }
+  .bp-bar-actions{ flex-wrap: nowrap; }
+  .bp-bar p{ font-size: 0.8rem; }
   .d-hero{ padding: 52px 0 56px; }
   .d-section{ padding: 60px 0; }
   .d-hero-actions .d-btn{ width: 100%; }

@@ -286,6 +286,13 @@
       });
     });
 
+    // Count call clicks (only recorded if analytics was allowed)
+    document.querySelectorAll('a[href^="tel:"]').forEach(function (a) {
+      a.addEventListener('click', function () {
+        track('call_click', { link_location: a.getAttribute('data-track') || 'page' });
+      });
+    });
+
     /* ---------- 10. Contact form ---------- */
     var form = document.getElementById('ctaForm');
     if (form) {

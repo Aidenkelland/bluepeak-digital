@@ -280,7 +280,7 @@
     }
 
     // Count WhatsApp clicks (only recorded if analytics was allowed)
-    document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function (a) {
+    document.querySelectorAll('a[href^="https://api.whatsapp.com/send"]').forEach(function (a) {
       a.addEventListener('click', function () {
         track('whatsapp_click', { link_location: a.getAttribute('data-track') || 'page' });
       });

@@ -35,6 +35,12 @@ The Phase 4 version of this doc listed three tasks as blocking before any outrea
 
 ## 3. Session changelog (most recent first)
 
+**2026-12-13 (evening) — demo design upgrade:**
+- Every demo hero now shows a stack of example WhatsApp notifications ("what lands on the owner's phone") instead of a plain icon tile. It animates in once on load and is static with reduced motion.
+- New on every demo: a trust strip under the hero, a reviews section (clearly labelled as example reviews written for the demo), a short FAQ, a "Reviews" nav link, and a floating button on phones that jumps to the WhatsApp demo and hides near the top and over the chat.
+- Kestrel Auto & Panel: drag-to-compare before/after illustration of a dent and respray job (works with mouse, touch and keyboard). FlowFix Plumbing: "Burst pipe or geyser? Do this first" emergency band.
+- Eyebrows changed to sentence case; thumbnails regenerated. Shared code lives in `demos/demo.css` and the new `demos/demo.js`.
+
 **2026-12-13 — mechanic demo and demo QA pass:**
 - New demo: Kestrel Auto & Panel (`/demos/kestrel-auto/`), a fictional mechanic and panel beater in New Germany, Pinetown. Scripted WhatsApp flows for service bookings (with a YES/NO approval for extra work and a "your car is ready" message), accident photo quotes (insurance or private) and warning-light diagnostics. Added to `demos.html` with a new "Mechanics and panel beaters" filter; demo counts updated to nine.
 - All 71 WhatsApp buttons now use `api.whatsapp.com/send?phone=…&text=…` instead of `wa.me`. The `wa.me` redirect was turning the 👋 in every prefilled message into "�".

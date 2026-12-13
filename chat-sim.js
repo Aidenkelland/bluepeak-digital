@@ -191,6 +191,79 @@
         end: { msgs: [{ who: 'biz', text: 'Thank you, see you soon! 😊', t: '07:31' }], choices: [] },
         end2: { msgs: [{ who: 'biz', text: 'No problem. Our reception team will message you this morning with new times.', t: '07:31' }], choices: [] }
       }
+    },
+
+    'khumalo-venter-attorneys': {
+      name: 'Khumalo & Venter Attorneys', initials: 'KV', status: 'Demo business · replies instantly',
+      scenes: {
+        start: { msgs: [
+          { who: 'day', text: 'Today' },
+          { who: 'me', text: 'Hi, do you handle divorces?', t: '21:18' },
+          { who: 'biz', text: 'Good evening, and thank you for contacting Khumalo & Venter Attorneys. Yes, Mr Venter handles divorce and family matters.\n\nI am the firm\'s automated assistant, so I can\'t give legal advice, but I can book you a 30-minute consultation with him. Would a morning or an afternoon suit you better?', t: '21:18' }
+        ], choices: [{ label: 'Morning', go: 'slots' }, { label: 'How much is a consultation?', go: 'fee' }, { label: 'Can you just advise me now?', go: 'advice' }] },
+        fee: { msgs: [
+          { who: 'biz', text: 'A first consultation is R950 for 30 minutes, in person at our Lynnwood office or online. After that you get a written fee estimate before any work starts.\n\nMorning or afternoon?', t: '21:19' }
+        ], choices: [{ label: 'Morning', go: 'slots' }] },
+        advice: { msgs: [
+          { who: 'biz', text: 'I understand. Every situation is different, so only an attorney can advise you, and that happens in the consultation.\n\nIf something is urgent, such as a protection order, reply URGENT and an attorney will call you first thing tomorrow. If you are in danger right now, please call 10111.', t: '21:19' },
+          { who: 'note', text: 'Automation: the assistant never answers legal questions. Anything about a case is passed to an attorney.' }
+        ], choices: [{ label: 'URGENT', go: 'urgent' }, { label: 'Not urgent, book a morning', go: 'slots' }] },
+        urgent: { msgs: [
+          { who: 'biz', text: 'Thank you. I have marked this as urgent. An attorney will call you tomorrow at 08:00. What is the best number to reach you on?', t: '21:20' },
+          { who: 'me', text: 'This number is fine', t: '21:20' },
+          { who: 'note', text: 'Automation: the attorney on duty gets an "Urgent: call at 08:00" alert with the client\'s number.' },
+          { who: 'biz', text: 'Noted. Speak to you in the morning.', t: '21:20' }
+        ], choices: [] },
+        slots: { msgs: [
+          { who: 'biz', text: 'Mr Venter has these morning slots:\n• Tue 09:30\n• Wed 08:30\n• Thu 10:00', t: '21:20' }
+        ], choices: [{ label: 'Tue 09:30', go: 'name' }, { label: 'Thu 10:00', go: 'name' }] },
+        name: { msgs: [
+          { who: 'biz', text: 'Lovely. Please send your full name, and let us know if you prefer to meet in person or online.', t: '21:21' },
+          { who: 'me', text: 'Nomsa Dlamini, in person please', t: '21:21' },
+          { who: 'biz', text: '✅ Booked, Nomsa: a consultation with Mr Venter at our Lynnwood office. Please bring your ID and, if you have it, your marriage certificate. Reply CHANGE to move it.', t: '21:21' },
+          { who: 'note', text: 'Automation: booking added to the attorney\'s diary with the matter type. No case details are stored in the chat.' },
+          { who: 'day', text: 'Day before' },
+          { who: 'biz', text: 'Good afternoon Nomsa, a reminder of your consultation with Mr Venter tomorrow. Reply 1 to confirm or 2 to reschedule.', t: '15:00' }
+        ], choices: [{ label: '1', go: 'end' }, { label: '2', go: 'resched' }] },
+        resched: { msgs: [
+          { who: 'biz', text: 'No problem. Mr Venter also has Wed 14:00 or Fri 09:00. Which suits you?', t: '15:02' }
+        ], choices: [{ label: 'Fri 09:00', go: 'end' }] },
+        end: { msgs: [{ who: 'biz', text: 'Thank you, Nomsa. See you then.', t: '15:02' }], choices: [] }
+      }
+    },
+
+    'sunline-solar': {
+      name: 'Sunline Solar KZN', initials: 'SS', status: 'Demo business · replies instantly',
+      scenes: {
+        start: { msgs: [
+          { who: 'day', text: 'Today' },
+          { who: 'me', text: 'Hi, how much for solar?', t: '19:42' },
+          { who: 'biz', text: 'Hi! ☀️ Thanks for messaging Sunline Solar. Every home is different, so 3 quick questions and we can give you a proper quote.\n\nFirst: roughly how much is your monthly electricity bill?', t: '19:42' }
+        ], choices: [{ label: 'About R2,500', go: 'q2' }, { label: 'R4,000 or more', go: 'q2' }, { label: 'I just want backup power', go: 'q2' }] },
+        q2: { msgs: [
+          { who: 'biz', text: 'Thanks. When the power goes off, what must keep running?', t: '19:43' }
+        ], choices: [{ label: 'Lights, Wi-Fi, TV, fridge', go: 'q3' }, { label: 'Everything, incl. geyser and pool pump', go: 'q3' }] },
+        q3: { msgs: [
+          { who: 'biz', text: 'Got it. Last one: could you send a photo of your DB board? It shows us what wiring we are working with.', t: '19:43' }
+        ], choices: [{ label: '📷 Send photo', go: 'photo', silent: true }] },
+        photo: { msgs: [
+          { who: 'img', text: 'Photo of the DB board' },
+          { who: 'me', text: 'Here you go. We are in Umhlanga', t: '19:44' },
+          { who: 'biz', text: 'Perfect, thank you! As a rough guide, homes like yours usually need a 5 kW hybrid system, from R95,000 installed. Sipho will send you a sized, written quote by tomorrow 12:00.', t: '19:44' },
+          { who: 'note', text: 'Automation: the owner gets one summary with the bill, essentials, area and DB board photo, ready to quote.' },
+          { who: 'day', text: '3 days later' },
+          { who: 'note', text: 'Automation: friendly follow-up when a quote has had no reply.' },
+          { who: 'biz', text: 'Hi! Just checking you got Sipho\'s quote. Happy to answer any questions, or we can book a free site visit to check the roof.', t: '10:00' }
+        ], choices: [{ label: 'Book a site visit', go: 'visit' }, { label: 'Still thinking', go: 'later' }] },
+        visit: { msgs: [
+          { who: 'biz', text: 'Great. Sipho can come Saturday 09:00 or Monday 14:00. Which suits you?', t: '10:02' }
+        ], choices: [{ label: 'Saturday 09:00', go: 'booked' }] },
+        booked: { msgs: [
+          { who: 'biz', text: '✅ Booked: free site visit on Saturday at 09:00. Sipho will WhatsApp you when he is on his way.', t: '10:02' },
+          { who: 'note', text: 'Automation: visit added to the installer\'s calendar with the address and photos.' }
+        ], choices: [] },
+        later: { msgs: [{ who: 'biz', text: 'No rush at all. The quote is valid for 30 days. Just reply here when you are ready.', t: '10:02' }], choices: [] }
+      }
     }
   };
   CHATS.hero = CHATS['fade-republic'];

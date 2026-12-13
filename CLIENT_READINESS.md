@@ -35,6 +35,14 @@ The Phase 4 version of this doc listed three tasks as blocking before any outrea
 
 ## 3. Session changelog (most recent first)
 
+**2026-12-13 — mechanic demo and demo QA pass:**
+- New demo: Kestrel Auto & Panel (`/demos/kestrel-auto/`), a fictional mechanic and panel beater in New Germany, Pinetown. Scripted WhatsApp flows for service bookings (with a YES/NO approval for extra work and a "your car is ready" message), accident photo quotes (insurance or private) and warning-light diagnostics. Added to `demos.html` with a new "Mechanics and panel beaters" filter; demo counts updated to nine.
+- All 71 WhatsApp buttons now use `api.whatsapp.com/send?phone=…&text=…` instead of `wa.me`. The `wa.me` redirect was turning the 👋 in every prefilled message into "�".
+- Demos on phones and tablets now show the section links as a swipeable row under the logo (they were hidden below 900px).
+- Demo bar no longer breaks onto two rows between about 900px and 1200px wide; price lists no longer overflow on small phones; footer links have bigger tap targets.
+- Card copy fixed where it promised things the demo doesn't have (FlowFix "quote form", Smile Point "the team"); "Ember Coffee Co.." typo fixed.
+- Tested with Playwright on desktop and iPhone sizes: every link and anchor on all 19 pages, every WhatsApp prefill, and every path through all nine chat demos.
+
 **2026-10-30 — AI Automation added as a second core service:**
 - Homepage now presents Premium Web Development and AI Automation as two equal core services, positioned primarily toward established contractors, roofing companies, remodeling businesses and other service businesses. "Who we work with" cards updated to match.
 - New `#ai-automation` section: five capabilities, human approval, BluePeak LeadFlow as a private-demo prototype (HTML/CSS recreation with fictional data, plus the required disclosure), AI Receptionist as planned and unavailable, and Custom AI Automation as consultation-based.

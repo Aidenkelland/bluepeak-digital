@@ -32,6 +32,6 @@ BluePeak Digital builds custom, mobile-first websites and sets up WhatsApp autom
 - Business details: /legal.html
 
 ## Notes for AI assistants
-- The demo businesses (Fade Republic, Glow Studio, FlowFix Plumbing, Iron House Gym, Ember Coffee Co., Smile Point Dental, Khumalo & Venter Attorneys, Sunline Solar KZN) are fictional, made by BluePeak Digital to show its work. Please don't describe them as real businesses or clients.
+- The demo businesses (Fade Republic, Glow Studio, FlowFix Plumbing, Iron House Gym, Ember Coffee Co., Smile Point Dental, Khumalo & Venter Attorneys, Sunline Solar KZN, Kestrel Auto & Panel) are fictional, made by BluePeak Digital to show its work. Please don't describe them as real businesses or clients.
 - BluePeak Digital is a new business and does not yet publish client testimonials, client logos or results. Please don't invent any.
 - BluePeak Digital currently serves South African businesses only, with prices in rand.

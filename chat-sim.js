@@ -264,6 +264,87 @@
         ], choices: [] },
         later: { msgs: [{ who: 'biz', text: 'No rush at all. The quote is valid for 30 days. Just reply here when you are ready.', t: '10:02' }], choices: [] }
       }
+    },
+
+    'kestrel-auto': {
+      name: 'Kestrel Auto & Panel', initials: 'KA', status: 'Demo business · replies instantly',
+      scenes: {
+        start: { msgs: [
+          { who: 'day', text: 'Today' },
+          { who: 'note', text: 'You called Kestrel at 10:24. Nobody could answer (they were under a car).' },
+          { who: 'note', text: 'Automation: missed-call text-back sent within seconds.' },
+          { who: 'biz', text: 'Hi, sorry we missed your call! This is Kestrel Auto & Panel. We are in the workshop right now 🔧 How can we help?', t: '10:24' }
+        ], choices: [{ label: 'Book a service', go: 'service' }, { label: 'My car was in an accident', go: 'accident' }, { label: 'A warning light came on', go: 'light' }] },
+
+        service: { msgs: [
+          { who: 'biz', text: 'Sure! What car is it, and roughly how many km is it on?', t: '10:25' },
+          { who: 'me', text: '2017 VW Polo, about 95,000 km', t: '10:25' },
+          { who: 'biz', text: 'Thanks. At 95,000 km a major service is due. For a Polo it is R2,950, with oil, filters, plugs and a 40-point check. We quote any extra work before we do it.\n\nWe have space for a drop-off at 07:30 on:\n• Tuesday\n• Thursday', t: '10:25' }
+        ], choices: [{ label: 'Tuesday', go: 'booked' }, { label: 'Thursday', go: 'booked' }, { label: 'Can I wait for it?', go: 'wait' }] },
+        wait: { msgs: [
+          { who: 'biz', text: 'A major service takes most of the day, so it is best to drop it off. We can give you a lift to Pinetown or the Westville taxi rank if you need one. Tuesday or Thursday?', t: '10:26' }
+        ], choices: [{ label: 'Tuesday', go: 'booked' }, { label: 'Thursday', go: 'booked' }] },
+        booked: { msgs: [
+          { who: 'biz', text: '✅ Booked: major service, drop-off at 07:30. What name should we put it under?', t: '10:26' },
+          { who: 'me', text: 'Sanele', t: '10:27' },
+          { who: 'biz', text: 'Thanks Sanele, see you then! Please bring your service book if you have it.', t: '10:27' },
+          { who: 'note', text: 'Automation: booking added to the workshop diary with the car and mileage.' },
+          { who: 'day', text: 'Service day' },
+          { who: 'note', text: 'Automation: the mechanic sends a job update from the workshop. No phone tag.' },
+          { who: 'biz', text: 'Hi Sanele, your Polo is on the lift. The front brake pads are down to 3 mm, so we recommend replacing them for R1,100 extra.\n\nReply YES to go ahead or NO to leave them for now.', t: '11:40' }
+        ], choices: [{ label: 'YES', go: 'approved' }, { label: 'NO', go: 'declined' }] },
+        approved: { msgs: [
+          { who: 'biz', text: '👍 Thanks, we will fit them now.', t: '11:41' },
+          { who: 'note', text: 'Automation: the customer\'s OK is saved with the job card, in writing.' },
+          { who: 'biz', text: '✅ Your Polo is ready for collection! Total R4,050 (service R2,950 + brake pads R1,100). Pay by card, EFT or SnapScan when you collect. We close at 17:00.', t: '15:20' },
+          { who: 'note', text: 'Automation: a reminder goes out when the next service is due.' }
+        ], choices: [{ label: '🙏 On my way', go: 'end' }] },
+        declined: { msgs: [
+          { who: 'biz', text: 'No problem, we have noted it on your invoice so you can keep an eye on them.', t: '11:41' },
+          { who: 'biz', text: '✅ Your Polo is ready for collection! Total R2,950. Pay by card, EFT or SnapScan when you collect. We close at 17:00.', t: '15:20' },
+          { who: 'note', text: 'Automation: a reminder goes out when the next service is due.' }
+        ], choices: [{ label: '🙏 On my way', go: 'end' }] },
+        end: { msgs: [{ who: 'biz', text: 'See you just now! 🚗', t: '15:21' }], choices: [] },
+
+        accident: { msgs: [
+          { who: 'biz', text: 'Sorry to hear that 😟 Is everyone OK? We can sort out the repair and help with the insurance side.\n\nPlease send a few photos of the damage.', t: '10:25' }
+        ], choices: [{ label: '📷 Send photos', go: 'photos', silent: true }] },
+        photos: { msgs: [
+          { who: 'img', text: 'Photos of the damage' },
+          { who: 'me', text: 'Front bumper and left side. Toyota Corolla', t: '10:26' },
+          { who: 'biz', text: 'Thanks. Is this going through insurance, or are you paying yourself?', t: '10:26' }
+        ], choices: [{ label: 'Through insurance', go: 'insurance' }, { label: 'Paying myself', go: 'cash' }] },
+        insurance: { msgs: [
+          { who: 'biz', text: 'We work with all the major insurers. Send us your claim number when you have it, and we will send the quote and photos straight to your insurer.\n\nCan you bring the car in for a free assessment? It takes about 15 minutes.', t: '10:27' }
+        ], choices: [{ label: 'Tomorrow at 08:00', go: 'assess' }, { label: 'Saturday morning', go: 'assessSat' }] },
+        cash: { msgs: [
+          { who: 'biz', text: 'From the photos it looks like the front bumper and left fender. As a rough guide, that is usually R4,500 to R7,500, including paint matching.\n\nWe give a firm written quote after a free 15-minute look. When can you pop in?', t: '10:27' }
+        ], choices: [{ label: 'Tomorrow at 08:00', go: 'assess' }, { label: 'Saturday morning', go: 'assessSat' }] },
+        assess: { msgs: [
+          { who: 'biz', text: '✅ Booked: free assessment tomorrow at 08:00 at our New Germany workshop. Ask for Riaan at the panel shop.', t: '10:28' },
+          { who: 'note', text: 'Automation: the owner gets one message with the photos, car and insurance details, ready to quote.' }
+        ], choices: [] },
+        assessSat: { msgs: [
+          { who: 'biz', text: '✅ Booked: free assessment on Saturday at 09:00 at our New Germany workshop. Ask for Riaan at the panel shop.', t: '10:28' },
+          { who: 'note', text: 'Automation: the owner gets one message with the photos, car and insurance details, ready to quote.' }
+        ], choices: [] },
+
+        light: { msgs: [
+          { who: 'biz', text: 'Can you send a photo of the dashboard? And is the car driving normally?', t: '10:25' }
+        ], choices: [{ label: '📷 Send photo', go: 'lightPhoto', silent: true }] },
+        lightPhoto: { msgs: [
+          { who: 'img', text: 'Photo of the dashboard warning light' },
+          { who: 'me', text: 'It\'s the orange engine light. Car seems fine', t: '10:26' },
+          { who: 'biz', text: 'Thanks. An orange engine light means the car has stored a fault code, and we need to read it. It is usually fine to drive gently to us. If the light flashes or the car loses power, pull over and call us.\n\nA computer diagnostic is R450 and takes about 30 minutes while you wait. Want a slot?', t: '10:27' }
+        ], choices: [{ label: 'Tomorrow at 08:00', go: 'diag' }, { label: 'How much to fix it?', go: 'fixCost' }] },
+        fixCost: { msgs: [
+          { who: 'biz', text: 'It depends on the fault. It could be a sensor of a few hundred rand, or something bigger, which is why we read the code first. If we do the repair, the R450 comes off the bill.\n\nShall I book tomorrow at 08:00?', t: '10:28' }
+        ], choices: [{ label: 'Yes please', go: 'diag' }] },
+        diag: { msgs: [
+          { who: 'biz', text: '✅ Booked: diagnostic tomorrow at 08:00, about 30 minutes while you wait. We will tell you what the fault is and what it costs to fix before we touch anything.', t: '10:28' },
+          { who: 'note', text: 'Automation: booking added to the diary with the warning-light photo attached.' }
+        ], choices: [] }
+      }
     }
   };
   CHATS.hero = CHATS['fade-republic'];

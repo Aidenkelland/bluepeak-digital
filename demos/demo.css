@@ -22,11 +22,11 @@ img{ max-width: 100%; display: block; }
 
 /* BluePeak demo bar */
 .bp-bar{ position: sticky; top: 0; z-index: 100; background: #0A0E14; color: #E6ECF5; font-size: 0.86rem; border-bottom: 1px solid rgba(255,255,255,0.12); }
-.bp-bar .wrap{ display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; flex-wrap: wrap; padding-top: 6px; padding-bottom: 6px; }
-.bp-bar p{ margin: 0; color: #E6ECF5; }
+.bp-bar .wrap{ display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; flex-wrap: nowrap; padding-top: 6px; padding-bottom: 6px; }
+.bp-bar p{ margin: 0; color: #E6ECF5; flex: 1 1 auto; min-width: 0; }
 .bp-bar strong{ color: #fff; }
-.bp-bar-actions{ display: flex; gap: 8px; flex-wrap: wrap; }
-.bp-bar a{ display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 6px 14px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 0.82rem; }
+.bp-bar-actions{ display: flex; gap: 8px; flex-wrap: nowrap; flex-shrink: 0; }
+.bp-bar a{ display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 6px 14px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 0.82rem; white-space: nowrap; }
 .bp-bar .bp-back{ border: 1px solid rgba(255,255,255,0.35); color: #fff; }
 .bp-bar .bp-wa{ background: #25D366; color: #06281A; }
 
@@ -91,7 +91,7 @@ img{ max-width: 100%; display: block; }
 .visit p{ margin: 0; }
 .d-foot{ border-top: 1px solid var(--line); padding: 32px 0 40px; font-size: 0.9rem; }
 .d-foot p{ margin: 0 0 6px; }
-.d-foot a{ color: var(--accent-strong); }
+.d-foot a{ color: var(--accent-strong); display: inline-block; padding: 6px 0; }
 
 /* BluePeak pitch strip */
 .bp-pitch{ background: #0A0E14; color: #fff; padding: 56px 0; }
@@ -108,15 +108,19 @@ img{ max-width: 100%; display: block; }
   .d-art{ max-width: 220px; }
   .people, .visit{ grid-template-columns: 1fr; }
   .price-list{ grid-template-columns: 1fr; }
-  .d-nav{ display: none; }
+  /* On phones and tablets the section links become a swipeable row under the logo */
+  .d-head .wrap{ min-height: 0; padding-top: 12px; padding-bottom: 0; gap: 4px; }
+  .d-nav{ width: calc(100% + 48px); margin: 0 -24px; padding: 0 24px; gap: 8px 20px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .d-nav::-webkit-scrollbar{ display: none; }
+  .d-nav a{ white-space: nowrap; flex-shrink: 0; font-size: 0.9rem; padding: 12px 0; }
 }
 @media (max-width: 560px){
   .bp-long{ display: none; }
-  .bp-bar .wrap{ flex-wrap: nowrap; justify-content: space-between; text-align: left; }
   .bp-bar a{ padding: 6px 11px; white-space: nowrap; }
   .bp-bar-actions{ flex-wrap: nowrap; }
   .bp-bar p{ font-size: 0.8rem; }
   .d-hero{ padding: 52px 0 56px; }
   .d-section{ padding: 60px 0; }
   .d-hero-actions .d-btn{ width: 100%; }
+  .price-list li span:last-child{ white-space: normal; text-align: right; }
 }
